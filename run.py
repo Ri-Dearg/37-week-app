@@ -4,12 +4,16 @@
 #         ALWAYS hands you a string, so convert the amount with float().
 # Task:   Ask for a description and an amount, store each in a variable, then
 #         print a tidy line like:  Logged: Coffee for £3.50
-#         Use an f-string, and format the amount to 2 decimals with {amount:.2f}.
+#         Use an f-string, and format the amount to 2 decimals with
+#         {amount:.2f}.
 # 💾 COMMIT:  "Stage 1: log a single expense"
-# description = input("Name the purchase item: \n")
-# amount = float(input("How much did it cost? \n"))
 
-# print(f"Logged: {description}: £{amount:.2f}")
+
+def add_expense()
+    description = input("Name the purchase item: \n")
+    amount = float(input("How much did it cost? \n"))
+    print(f"Logged: {description}: £{amount:.2f}")
+    return amount
 
 
 # ---------- Stage 2: Functions & decisions ----------
@@ -33,3 +37,42 @@ def categorise(amount):
         return "medium"
     else:
         return "large"
+
+
+# ---------- Stage 3: Make it run (the menu loop) ----------
+# Lesson: A real program waits for you and keeps going until you quit. A
+#         `while True:` loop with a menu does exactly that. `break` exits the loop.
+# Task:   Build a menu loop that prints options and reads a choice:
+#              1) Add an expense   2) Quit
+#         For now, option 1 can just print "TODO: add". Option 2 should break.
+#         Anything else: print "Not a valid choice" and loop again.
+# 💾 COMMIT:  "Stage 3: interactive menu loop"
+
+
+# ---------- Stage 4: Remember many expenses (lists) ----------
+# Lesson: One expense is no use. A list holds many. .append() adds to it, and a
+#         for loop walks through it. len() tells you how many you have.
+# Task:   1) Make an empty list `expenses = []` before the loop.
+#         2) When the user adds an expense, append the amount to the list.
+#         3) Add a menu option "View all" that loops over the list and prints
+#            each amount, plus the running total (add them up in a loop).
+# 💾 COMMIT:  "Stage 4: store and total expenses"
+
+expenses = []
+
+
+def menu():
+    while True:
+        print("What would you like to do?\n\n1) Add an expense\n2) Quit\n")
+        choice = input("Please enter 1 or 2\n")
+        if choice == "1":
+            amount = add_expense()
+            expenses.append(amount)
+        if choice == "2":
+            print("Goodbye.")
+            break
+        else:
+            print(expenses)
+
+
+menu()
